@@ -98,6 +98,12 @@ body.editing .piece{outline:2px solid var(--mv-blue)}
 .rz{display:none;position:absolute;right:0;bottom:0;width:18px;height:18px;background:var(--mv-blue);cursor:nwse-resize;z-index:5;border-radius:0 0 var(--radius) 0}
 body.editing .rz{display:block}
 .piece #result,.piece .statblock{max-width:100%}
+#deathPiece{display:none}
+body.editing #deathPiece{display:block}
+#deathPiece.open{display:block;width:min(1100px,calc(100vw - 18px))}
+#deathFrame{width:100%;height:82vh;border:1px solid var(--card-border);border-radius:6px;background:#0c0906;display:block}
+.deathhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.deathhead .dt{font-weight:600}
 .nest{display:none;border:1px dashed var(--mv-blue);padding:4px;margin:4px 0}
 .nest.open{display:block}
 button.btnabs{position:absolute;z-index:6}
@@ -111,6 +117,7 @@ button.dragover{outline:3px solid var(--mv-blue)}
 .credit{font-size:12px;color:var(--muted-foreground)}
 .scenario{border:1px solid var(--ring);border-radius:8px;padding:8px 10px;margin:8px 0;max-width:660px}
 .throe{border:1px solid var(--ring);border-radius:8px;padding:8px 10px;margin:8px 0;max-width:660px}
+.tform{border:1px solid var(--ring);border-radius:8px;padding:8px 10px;margin:8px 0;max-width:660px}
 .throe .tname{font-weight:bold;font-size:1.05em;margin:6px 0 4px}
 .throe .tline{margin:2px 0}
 .scenario .sline{margin:2px 0}
@@ -138,7 +145,7 @@ summary{cursor:pointer;color:var(--accent-foreground)}
 <div style="margin-top:4px"><button id="steamToggle" class="tbtn" type="button">Steampunk overlay: OFF</button> <span id="steamNote" class="credit"></span></div>
 <div style="margin-top:4px"><button id="twistedToggle" class="tbtn" type="button">Twisted overlay: OFF</button> <span id="twistedNote" class="credit"></span></div>
 <div style="margin-top:6px"><button id="bleedToggle" class="tbtn" type="button">Badlands bleed: ON</button> <button id="weightToggle" class="tbtn" type="button">Machine weighting: ON</button> <button id="gearToggle" class="tbtn" type="button">Gear drops: ON</button></div>
-<label>Table <select id="tbl"></select></label> <button id="roll">Roll d1000</button> <button id="previewBtn">Preview table</button> <button id="reset">Reset layout</button></div>
+<label>Table <select id="tbl"></select></label> <button id="roll">Roll d1000</button> <button id="previewBtn">Preview table</button> <button id="reset">Reset layout</button> <button id="deathBtn" type="button">Demon Death Throes</button></div>
 <style>
 .tools{margin-top:10px}
 .tools .tbtn{margin:2px 2px 6px 0}
@@ -231,6 +238,7 @@ summary{cursor:pointer;color:var(--accent-foreground)}
 <div class="piece" data-piece="result"><div id="result">Pick a table and roll.</div></div>
 <div class="piece" data-piece="preview"><div id="preview"></div></div>
 <div class="piece" data-piece="history"><div id="history"></div></div>
+<div class="piece" data-piece="deathforge" id="deathPiece"><div class="deathhead"><span class="dt">Steampunk Demon Death Throes</span><button id="deathClose" type="button" title="Close">✕</button></div><iframe id="deathFrame" title="Steampunk Demon Death Throes generator"></iframe></div>
 </div>
 <div id="lightbox"><button id="lbClose">✕ Close</button><img id="lbImg" alt=""><div class="cap" id="lbCap"></div><div class="hint">Click anywhere or press Esc to close</div></div>
 <script>
@@ -21807,8 +21815,8 @@ function fmtBlock(s){let t=esc(s);t=t.replace(/!\[[^\]]*\]\([^)]*\)/g,'');t=t.re
    Death here is final: a demon killed here dies here; nothing reforms elsewhere. */
 const THROE_USED={key:{},name:{},see:{},hear:{},left:{}};
 function throeCap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
-function rollThroe(sizeKey){
-  const tids=Object.keys(THROES.types).filter(id=>THROES.types[id].sizes.indexOf(sizeKey)>=0);
+function rollThroe(sizeKey,fixedTid){
+  const tids=fixedTid?[fixedTid]:Object.keys(THROES.types).filter(id=>THROES.types[id].sizes.indexOf(sizeKey)>=0);
   const cb=THROES.banks[sizeKey];
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   const slots=['name','see','hear','left'];
@@ -21834,7 +21842,9 @@ function rollThroe(sizeKey){
     for(const s of slots){
       if(!THROE_USED[s][th[s]])continue;
       let fixed=false;
-      for(let j=0;j<200&&!fixed;j++){const v=pick(pools[s]);if(!THROE_USED[s][v]){th[s]=v;fixed=true;}}
+      const shuffled=pools[s].slice();
+      for(let j=shuffled.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));const tmp=shuffled[j];shuffled[j]=shuffled[k];shuffled[k]=tmp;}
+      for(const v of shuffled){if(!THROE_USED[s][v]){th[s]=v;fixed=true;break;}}
       if(!fixed){ok=false;break;}
     }
     if(ok&&!THROE_USED.key[th.name+'|'+th.see+'|'+th.hear+'|'+th.left])chosen={tid:tid,th:th};
@@ -21931,6 +21941,21 @@ function buildScenario(t,e,fx,head){
 }
 function showResult(t,r,e,fx){
   fx=fx||{};
+  /* Demon x type (Shaun's rule, 2026-11-27): the demon is the base and its
+     machine type alters it, from the beginning — when a demon appears, one
+     machine type is rolled for it, the result presents the demon in that
+     form, and the death throe at the end is rolled from the same type, so
+     the form it wears and the way it dies are one roll, not two. THROE_SIZE
+     is baked at build time from his demon files; kinds marks alone do not
+     qualify a creature. */
+  const throeSize=THROE_SIZE[e.name];
+  let throeType='', throeRoll=null;
+  if(throeSize){
+    const tids=Object.keys(THROES.types).filter(id=>THROES.types[id].sizes.indexOf(throeSize)>=0);
+    const tid=tids[Math.floor(Math.random()*tids.length)];
+    throeType=THROES.types[tid].name;
+    throeRoll=rollThroe(throeSize,tid);
+  }
   const sbTxt=(e.statblock&&e.statblock.b!=null)?(DATA.blocks[e.statblock.b]||''):((e.statblock&&e.statblock.text)||'');
   const head=sbTxt.slice(0,900);
   let h='<b>d1000: '+r+'</b> on '+esc(t.name)+' (band '+(e.low===e.high?e.low:e.low+'–'+e.high)+')<br>';
@@ -21993,6 +22018,7 @@ function showResult(t,r,e,fx){
     h+='<img class="pic" src="'+esc(e.picture.file)+'" alt="'+esc(e.name)+'" title="Hover to enlarge — click for full size">';
     if(e.picture.credit) h+='<div class="credit">Picture: '+esc(e.picture.credit)+' (hover to enlarge, click to expand)</div>';
   } else { h+='<div class="credit">Picture: none on file.</div>'; }
+  if(throeSize) h+='<div class="tform">Machine form: <b>'+esc(throeType)+'</b>. The demon is the base; the type is the machine nature it wears in this world — and the death rolled for it below comes out of the same works.</div>';
   const sbo=e.statblock||{status:'missing'}; const sb={status:sbo.status,text:(sbo.b!=null?DATA.blocks[sbo.b]:(sbo.text||''))};
   if(sb.status==='full'){
     h+='<details open><summary>Full stat block</summary><div class="statblock">'+fmtBlock(sb.text)+'</div></details>';
@@ -22002,15 +22028,13 @@ function showResult(t,r,e,fx){
     h+='<div class="statblock">Stat block not on file — see '+esc(e.source)+'.</div>';
   }
   /* A demon's roll ends with its death throe — rolled fresh, unique in this
-     session, keyed to the demon's own size (THROE_SIZE is baked at build time
-     from his demon files; kinds marks alone do not qualify a creature). */
+     session, from the same machine type the demon wears (rolled above). */
   let throeName='';
-  const throeSize=THROE_SIZE[e.name];
-  if(throeSize){const rt=rollThroe(throeSize);throeName=rt.th.name;h+=throeHTML(throeSize,rt);}
+  if(throeRoll){throeName=throeRoll.th.name;h+=throeHTML(throeSize,throeRoll);}
   document.getElementById('result').innerHTML=h;
   const pim=document.querySelector('#result img.pic');
   if(pim) pim.addEventListener('click',()=>openPic(e.picture.file,e.name,e.picture.credit||''));
-  return throeName;
+  return {throeName:throeName, throeType:throeType};
 }
 document.getElementById('roll').onclick=()=>{
   let t=DATA.tables[sel.value]; let r=1+Math.floor(Math.random()*1000);
@@ -22039,8 +22063,8 @@ document.getElementById('roll').onclick=()=>{
      its own chance. The 1-in-5 here is the generator's working chance, a build
      parameter; the ruling is the randomness itself. */
   fx.twisted=twistable(e)&&Math.random()<0.2;
-  const throeName=showResult(t,r,e,fx);
-  hist.unshift(t.name+': '+r+' — '+e.name+' (CR '+e.cr+')'+(throeName?' — death throe: '+throeName:'')+(badlandsOn(t.name)?' [Badlands layer]':'')+(steam?' [Steampunk]':'')+(fx.twisted?' [Twisted]':'')+(fx.bled?' [bled in from the Open Wastes]':'')+(fx.weighted?' [Steampunk weighting]':''));
+  const sr=showResult(t,r,e,fx);
+  hist.unshift(t.name+': '+r+' — '+e.name+' (CR '+e.cr+')'+(sr.throeType?' — form: '+sr.throeType:'')+(sr.throeName?' — death throe: '+sr.throeName:'')+(badlandsOn(t.name)?' [Badlands layer]':'')+(steam?' [Steampunk]':'')+(fx.twisted?' [Twisted]':'')+(fx.bled?' [bled in from the Open Wastes]':'')+(fx.weighted?' [Steampunk weighting]':''));
   document.getElementById('history').innerHTML='<b>Roll history</b><br>'+hist.slice(0,20).map(esc).join('<br>');
 };
 let previewFor=-1;
@@ -22085,6 +22109,17 @@ sel.addEventListener('change',()=>{document.getElementById('previewBtn').click()
     next.src=pics[idx];
   },15000);
 })();
+/* Demon Death Throes, nested (Shaun's order, 2026-11-27): the death-throes
+   generator page rides inside this page as its own piece, behind the roller
+   button. The frame loads only on first open, so the roller never pays for
+   it up front; the piece closes fully from its X. */
+const deathPiece=document.getElementById('deathPiece'),deathFrame=document.getElementById('deathFrame');
+document.getElementById('deathBtn').addEventListener('click',()=>{
+  if(!deathFrame.getAttribute('src'))deathFrame.setAttribute('src','death-throes.html');
+  deathPiece.classList.add('open');
+  if(deathPiece.scrollIntoView)deathPiece.scrollIntoView({block:'nearest'});
+});
+document.getElementById('deathClose').addEventListener('click',()=>{deathPiece.classList.remove('open');});
 </script><script>/* APOC Encounter tools v1.2 — Builder / Advancer / Chart / Treasure / XP.
    All math is D&D 3.5: EL by the doubling rule (DMG pp.48-49), XP by DMG
    Table 2-6 (formula-verified against the printed DM Screen rows, with the
@@ -22498,7 +22533,7 @@ try{const s=localStorage.getItem(LKEY);if(s)L=Object.assign(L,JSON.parse(s));}ca
 function save(){try{localStorage.setItem(LKEY,JSON.stringify(L));}catch(e){}}
 const $=id=>document.getElementById(id);
 const pieces=[...document.querySelectorAll('.piece')];
-const LABELS={roller:'Roller',result:'Result',preview:'Table preview',history:'Roll history',toolsbar:'Tools',builder:'Encounter Builder',advancer:'Monster Advancer',chart:'Chart Generator',treasure:'Treasure',xpcalc:'XP Calculator'};
+const LABELS={roller:'Roller',result:'Result',preview:'Table preview',history:'Roll history',toolsbar:'Tools',builder:'Encounter Builder',advancer:'Monster Advancer',chart:'Chart Generator',treasure:'Treasure',xpcalc:'XP Calculator',deathforge:'Demon Death Throes'};
 pieces.forEach(p=>{const id=p.getAttribute('data-piece');
   if(!p.querySelector('.grip')){const g=document.createElement('div');g.className='grip';const sp=document.createElement('span');sp.textContent='⋮⋮ '+(LABELS[id]||id);g.appendChild(sp);const lk=document.createElement('button');lk.className='plock';lk.textContent='🔓';lk.title='Lock this piece';g.appendChild(lk);p.prepend(g);}
   if(!p.querySelector('.rz')){const r=document.createElement('div');r.className='rz';p.appendChild(r);}});
