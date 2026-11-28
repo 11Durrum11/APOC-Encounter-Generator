@@ -1,1 +1,5 @@
-{"name":"APOC Encounter Generator","stamp":"20261115224422","version":"1.22.2"}
+{
+ "version": "1.22.3",
+ "stamp": "20261127235440",
+ "name": "APOC Encounter Generator"
+}

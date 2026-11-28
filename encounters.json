@@ -88,7 +88,7 @@
  "tables": [
   {
    "name": "Open Wastes",
-   "note": "The general table for the open blighted wastes of the Badlands \u2014 the untamed world outside the held cities. The Badlands is not one landscape among the others: every table in this set but the Bastion's is a place within it, and this is its general table for the open country between regions. Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.",
+   "note": "The general table for the open blighted wastes of the Badlands \u2014 the untamed world outside the held cities. The Badlands is not one landscape among the others: every table in this set but the Bastion's is a place within it, and this is its general table for the open country between regions. Fog of Life lies on this surface terrain.",
    "entries": [
     {
      "low": 1,
@@ -624,7 +624,7 @@
   },
   {
    "name": "Plains",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.",
+   "note": "Fog of Life lies on this surface terrain.",
    "entries": [
     {
      "low": 1,
@@ -1132,7 +1132,7 @@
   },
   {
    "name": "Forest",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.",
+   "note": "Fog of Life lies on this surface terrain.",
    "entries": [
     {
      "low": 1,
@@ -1623,7 +1623,7 @@
   },
   {
    "name": "Hills",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.",
+   "note": "Fog of Life lies on this surface terrain.",
    "entries": [
     {
      "low": 1,
@@ -2142,7 +2142,7 @@
   },
   {
    "name": "Mountains",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.",
+   "note": "Fog of Life lies on this surface terrain.",
    "entries": [
     {
      "low": 1,
@@ -2619,7 +2619,7 @@
   },
   {
    "name": "Desert",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.",
+   "note": "Fog of Life lies on this surface terrain.",
    "entries": [
     {
      "low": 1,
@@ -3102,7 +3102,7 @@
   },
   {
    "name": "Swamp/Marsh",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.",
+   "note": "Fog of Life lies on this surface terrain.",
    "entries": [
     {
      "low": 1,
@@ -3601,7 +3601,7 @@
   },
   {
    "name": "River/Lake/Coast",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.",
+   "note": "Fog of Life lies on this surface terrain.",
    "entries": [
     {
      "low": 1,
@@ -4075,7 +4075,7 @@
   },
   {
    "name": "Underground",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. No Fog of Life here.",
+   "note": "No Fog of Life here.",
    "entries": [
     {
      "low": 1,
@@ -4576,7 +4576,7 @@
   },
   {
    "name": "Ruins",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.",
+   "note": "Fog of Life lies on this surface terrain.",
    "entries": [
     {
      "low": 1,
@@ -7755,7 +7755,7 @@
   },
   {
    "name": "Underground \u2014 Deep Dark",
-   "note": "Dragons haven't been seen in a thousand years \u2014 a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. The deep dark: no Fog of Life underground.",
+   "note": "The deep dark: no Fog of Life underground.",
    "entries": [
     {
      "low": 1,

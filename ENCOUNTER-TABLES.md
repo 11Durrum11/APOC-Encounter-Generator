@@ -22,7 +22,7 @@ The roller carries a **Badlands layer** toggle. It is not a table and not a land
 - Fog of Life is surface-only — it does not apply underground or inside the Bastion. Hatestorms rage across the Badlands — the whole untamed world outside the held cities; inside the Bastion only regular fog applies.
 - The Bastion's Melairshield bars undead, demons, dragons and flying creatures. Bastion-interior tables are Watch/Guard patrols, citizens, consortium people, Warforged, War-Torn, sentient constructs, vermin and NPCs.
 - Drow do not appear (folded into the demons) and tieflings do not appear (they were taken) — both excluded entirely.
-- **Dragons haven't been seen in a thousand years** — a legend under the Council of Wyrms. NO dragon is rollable on any table, including dracolich and any Dragon-type creature; excluded and counted in COVERAGE.md.
+- **No dragons on any table.** NO dragon is rollable on any table, including dracolich and any Dragon-type creature; excluded and counted in COVERAGE.md.
 - Undead entries carry the house rules in their APOC note: maximized hp, +4 turning/control resistance re-rolled every round, zombie-type bite infects.
 
 ## WORLD LORE — claimed and unclaimed undead (world lore, not world law)
@@ -47,7 +47,7 @@ Three independent overlays, any combination. **Badlands:** with the layer on, th
 **Feature toggles:** the bleed, the machine weighting, and the gear drops each carry their own on/off switch beside the overlay toggles, defaulting ON — they are standing rulings, switched on unless he turns one off — and each gates only its own feature; a feature still needs its overlay on to do anything.
 
 ## Possible scenarios — who, what, when, where, why, and how
-Every roll in the roller now also presents a **scenario**: six lines — Who, What, When, Where, Why, How — drawn from the frames below by the table's context and the creature's kind. They are DM-facing POSSIBILITIES, not script: the roll names the creature, the scenario offers a shape for the meeting. Who is the rolled creature or person by name and number appearing (a named person's own Faction, Role, and Motivation ride the line, from their record); the version in play leads when an overlay fired — Twisted, Steamwork, Steampunk-Augmented, or bled in from the Open Wastes — with the published base named. Canon holds throughout: the Fog of Life lies on surface country only — never in the Bastion and never underground; hatestorms are Badlands weather; under the grey sky there is no dawn, dusk, sun, or star anywhere, and underground there is no day at all; no dragon ever appears (a thousand years unseen — legend only); nothing is summoned and nothing arrives by plane. **The Bastion frames default to packed conditions** — the city is very crowded, life boiling over, and that is why the Watch holds it the way it does: shoulder-to-shoulder streets, queues, markets at the crush; an empty street inside the walls is called out as the omen it is.
+Every roll in the roller now also presents a **scenario**: six lines — Who, What, When, Where, Why, How — drawn from the frames below by the table's context and the creature's kind. They are DM-facing POSSIBILITIES, not script: the roll names the creature, the scenario offers a shape for the meeting. Who is the rolled creature or person by name and number appearing (a named person's own Faction, Role, and Motivation ride the line, from their record); the version in play leads when an overlay fired — Twisted, Steamwork, Steampunk-Augmented, or bled in from the Open Wastes — with the published base named. Canon holds throughout: the Fog of Life lies on surface country only — never in the Bastion and never underground; hatestorms are Badlands weather; under the grey sky there is no dawn, dusk, sun, or star anywhere, and underground there is no day at all; no dragon ever appears; nothing is summoned and nothing arrives by plane. **The Bastion frames default to packed conditions** — the city is very crowded, life boiling over, and that is why the Watch holds it the way it does: shoulder-to-shoulder streets, queues, markets at the crush; an empty street inside the walls is called out as the omen it is.
 
 ### Scenarios — The Bastion (city tables)
 
@@ -209,7 +209,7 @@ Every roll in the roller now also presents a **scenario**: six lines — Who, Wh
 
 ## Open Wastes (d1000)
 
-*The general table for the open blighted wastes of the Badlands — the untamed world outside the held cities. The Badlands is not one landscape among the others: every table in this set but the Bastion's is a place within it, and this is its general table for the open country between regions. Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.*
+*The general table for the open blighted wastes of the Badlands — the untamed world outside the held cities. The Badlands is not one landscape among the others: every table in this set but the Bastion's is a place within it, and this is its general table for the open country between regions. Fog of Life lies on this surface terrain.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -241,7 +241,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## Plains (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.*
+*Fog of Life lies on this surface terrain.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -272,7 +272,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## Forest (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.*
+*Fog of Life lies on this surface terrain.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -303,7 +303,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## Hills (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.*
+*Fog of Life lies on this surface terrain.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -334,7 +334,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## Mountains (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.*
+*Fog of Life lies on this surface terrain.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -365,7 +365,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## Desert (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.*
+*Fog of Life lies on this surface terrain.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -396,7 +396,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## Swamp/Marsh (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.*
+*Fog of Life lies on this surface terrain.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -427,7 +427,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## River/Lake/Coast (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.*
+*Fog of Life lies on this surface terrain.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -458,7 +458,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## Underground (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. No Fog of Life here.*
+*No Fog of Life here.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -489,7 +489,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## Ruins (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. Fog of Life lies on this surface terrain.*
+*Fog of Life lies on this surface terrain.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
@@ -660,7 +660,7 @@ APOC notes, stat blocks and pictures per entry are in encounters.json / the roll
 
 ## Underground — Deep Dark (d1000)
 
-*Dragons haven't been seen in a thousand years — a legend under the Council of Wyrms. Flavor only: no roll ever produces a dragon. The deep dark: no Fog of Life underground.*
+*The deep dark: no Fog of Life underground.*
 
 | d1000 | Encounter | CR | Number appearing | Source |
 |---|---|---|---|---|
