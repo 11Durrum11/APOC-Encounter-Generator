@@ -22401,7 +22401,7 @@ $('bCopy').onclick=()=>{const T=partyTarget();const el=elOf(bState.items);const 
   let txt='APOC Encounter — EL '+Math.round(el*10)/10+' ('+dl.label+' for party level '+T.lvl+'), XP per PC '+xpPer+'\n';
   bState.items.forEach(it=>{txt+='- '+it.name+' (CR '+fmtCr(it.cr)+') x'+it.count+'\n';});
   txt+='Roller: '+location.origin+location.pathname;
-  if(navigator.clipboard)navigator.clipboard.writeText(txt);
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
   $('bOut').insertAdjacentHTML('beforeend','<div class="small">Copied the tracker summary.</div>');};
 $('bSave').onclick=()=>{const T=partyTarget();const saved=JSON.parse(localStorage.getItem('apocEncSaved')||'[]');
   saved.push({label:bState.items.map(i=>i.name+' x'+i.count).join(', ').slice(0,60)||'Empty',party:{n:T.n,lvl:T.lvl},items:bState.items});
@@ -22411,7 +22411,7 @@ refreshSaved();
 $('bLoad').onclick=()=>{const saved=JSON.parse(localStorage.getItem('apocEncSaved')||'[]');const sv=saved[+$('bSaved').value];if(!sv)return;$('bNpcs').value=sv.party.n;$('bLvl').value=sv.party.lvl;bState.items=sv.items.map(i=>({...i}));renderBuilder();};
 $('bShare').onclick=()=>{const T=partyTarget();const payload={n:T.n,lvl:T.lvl,items:bState.items.map(i=>[i.name,i.cr,i.count])};
   const link=location.origin+location.pathname+'#enc='+btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-  if(navigator.clipboard)navigator.clipboard.writeText(link);
+  if(navigator.clipboard)navigator.clipboard.writeText(link).catch(()=>{});
   $('bOut').insertAdjacentHTML('beforeend','<div class="small">Share link copied: '+esc(link)+'</div>');};
 if(location.hash.startsWith('#enc=')){try{const p=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(5)))));$('bNpcs').value=p.n;$('bLvl').value=p.lvl;bState.items=p.items.map(a=>({name:a[0],cr:a[1],count:a[2],locked:false}));renderBuilder();}catch(e){}}
 /* ================= ADVANCER ================= */
@@ -22552,7 +22552,7 @@ function advance(){
   bState.advanced=header+'\n'+out+notesTxt;
   $('aOut').innerHTML='<div class="statblock">'+fmtBlock(bState.advanced)+'</div>';}
 $('aGo').onclick=advance;
-$('aCopy').onclick=()=>{if(bState.advanced&&navigator.clipboard)navigator.clipboard.writeText(bState.advanced);};
+$('aCopy').onclick=()=>{if(bState.advanced&&navigator.clipboard)navigator.clipboard.writeText(bState.advanced).catch(()=>{});};
 /* ================= CHART GENERATOR ================= */
 let chartState=null;
 function chartCandidates(){
